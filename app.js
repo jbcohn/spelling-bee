@@ -1,4 +1,4 @@
-import { DEFAULT_WORD_LIST } from './words-data.js';
+import { DEFAULT_WORD_LIST, GRADE_3_WORD_LIST } from './words-data.js';
 
 // --- Procedural Sound Effects via Web Audio API ---
 class SoundEffects {
@@ -166,7 +166,10 @@ class SpeechManager {
 
   speakSpelled(word) {
     // Speaks letter by letter: "W - H - I - S - T - L - E ... whistle"
-    const spelled = word.split('').join(' . ');
+    const spelled = word
+      .split('')
+      .map(c => c === "'" ? 'apostrophe' : c === '-' ? 'hyphen' : c)
+      .join(' . ');
     const text = `${spelled}. ${word}.`;
     this.speak(text, { rate: Math.max(0.65, this.rate * 0.8) });
   }
@@ -301,14 +304,23 @@ class SpellingBeeApp {
       console.error('Failed to load lists from localStorage', e);
     }
 
-    // Initialize default list if none exists
-    if (!this.lists || this.lists.length === 0) {
-      this.lists = [
-        {
-          id: 'default-list',
-          name: 'Handwritten List (50 Words)',
+    const builtInConfigs = [
+      { id: 'default-list', name: 'Handwritten List (50 Words)', source: DEFAULT_WORD_LIST },
+      { id: 'grade3-500-list', name: '3rd Grade Spelling (500 Words)', source: GRADE_3_WORD_LIST }
+    ];
+
+    if (!Array.isArray(this.lists)) {
+      this.lists = [];
+    }
+
+    builtInConfigs.forEach((cfg, idx) => {
+      let existing = this.lists.find(l => l.id === cfg.id);
+      if (!existing) {
+        const newBuiltIn = {
+          id: cfg.id,
+          name: cfg.name,
           isDefault: true,
-          words: DEFAULT_WORD_LIST.map(item => ({
+          words: cfg.source.map(item => ({
             word: item.word.toLowerCase().trim(),
             sentence: item.sentence || '',
             definition: item.definition || '',
@@ -318,22 +330,20 @@ class SpellingBeeApp {
             lastSeen: 0,
             status: 'new' // 'new' | 'learning' | 'review' | 'mastered'
           }))
-        }
-      ];
-      this.saveState();
-    }
-
-    // Sync default-list sentences/definitions while preserving progress stats
-    const defaultList = this.lists.find(l => l.id === 'default-list');
-    if (defaultList) {
-      defaultList.words.forEach(w => {
-        const ref = DEFAULT_WORD_LIST.find(d => d.word.toLowerCase() === w.word);
-        if (ref) {
-          w.sentence = ref.sentence || w.sentence;
-          w.definition = ref.definition || w.definition;
-        }
-      });
-    }
+        };
+        this.lists.splice(Math.min(idx, this.lists.length), 0, newBuiltIn);
+      } else {
+        existing.isDefault = true;
+        existing.words.forEach(w => {
+          const ref = cfg.source.find(d => d.word.toLowerCase() === w.word);
+          if (ref) {
+            w.sentence = ref.sentence || w.sentence;
+            w.definition = ref.definition || w.definition;
+          }
+        });
+      }
+    });
+    this.saveState();
 
     try {
       const savedListId = localStorage.getItem('spellbee_current_list_id');
