@@ -1387,9 +1387,15 @@ kbd {
 }
 
 .osk-key-extra {
-  max-width: 60px;
+  max-width: 52px;
   height: 36px;
   font-size: 1rem;
+}
+
+.osk-key-space {
+  flex: 2.2;
+  max-width: 120px;
+  font-size: 0.85rem;
 }
 
 /* Mobile responsive compact layout - fits comfortably without scrolling */

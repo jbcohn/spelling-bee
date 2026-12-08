@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spellbee-v6';
+const CACHE_NAME = 'spellbee-v7';
 const ASSETS = [
   './',
   './index.html',

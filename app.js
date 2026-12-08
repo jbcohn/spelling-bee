@@ -1,4 +1,4 @@
-import { DEFAULT_WORD_LIST, GRADE_3_WORD_LIST } from './words-data.js';
+import { DEFAULT_WORD_LIST, GRADE_3_WORD_LIST, MIRA_VISTA_2027_LIST } from './words-data.js';
 
 // --- Procedural Sound Effects via Web Audio API ---
 class SoundEffects {
@@ -168,7 +168,7 @@ class SpeechManager {
     // Speaks letter by letter: "W - H - I - S - T - L - E ... whistle"
     const spelled = word
       .split('')
-      .map(c => c === "'" ? 'apostrophe' : c === '-' ? 'hyphen' : c)
+      .map(c => c === "'" ? 'apostrophe' : c === '-' ? 'hyphen' : c === ' ' ? 'space' : c)
       .join(' . ');
     const text = `${spelled}. ${word}.`;
     this.speak(text, { rate: Math.max(0.65, this.rate * 0.8) });
@@ -306,7 +306,8 @@ class SpellingBeeApp {
 
     const builtInConfigs = [
       { id: 'default-list', name: 'Handwritten List (50 Words)', source: DEFAULT_WORD_LIST },
-      { id: 'grade3-500-list', name: '3rd Grade Spelling (500 Words)', source: GRADE_3_WORD_LIST }
+      { id: 'grade3-500-list', name: '3rd Grade Spelling (500 Words)', source: GRADE_3_WORD_LIST },
+      { id: 'mira-vista-2027', name: '2nd/3rd Grade Mira Vista 2027', source: MIRA_VISTA_2027_LIST }
     ];
 
     if (!Array.isArray(this.lists)) {
@@ -527,8 +528,8 @@ class SpellingBeeApp {
     this.renderWordMasteryDots(this.currentWord);
     this.updateStatsRibbon();
 
-    // Show extra punctuation row only if current word uses hyphen or apostrophe
-    const needsPunctuation = /[-']/.test(this.currentWord.word);
+    // Show extra punctuation/accent/space row if current word uses hyphen, apostrophe, space, or accents
+    const needsPunctuation = /[-' ñé]/.test(this.currentWord.word);
     if (this.oskExtraRow) {
       this.oskExtraRow.classList.toggle('hidden', !needsPunctuation);
     }
@@ -861,7 +862,7 @@ class SpellingBeeApp {
   maskWordInText(text, word) {
     const safeText = this.escapeHtml(text);
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(`\\b${escaped}(?:s|es|ed|ing)?\\b`, 'gi');
+    const regex = new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?:s|es|ed|ing)?(?![\\p{L}\\p{N}_])`, 'giu');
     const blanks = '_'.repeat(word.length);
     return safeText.replace(regex, `<span class="sentence-blank">${blanks}</span>`);
   }
