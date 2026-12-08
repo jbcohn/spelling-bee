@@ -528,8 +528,8 @@ class SpellingBeeApp {
     this.renderWordMasteryDots(this.currentWord);
     this.updateStatsRibbon();
 
-    // Show extra punctuation/accent/space row if current word uses hyphen, apostrophe, space, or accents
-    const needsPunctuation = /[-' ñé]/.test(this.currentWord.word);
+    // Show extra punctuation/space row only if current word uses hyphen, apostrophe, or space
+    const needsPunctuation = /[-' ]/.test(this.currentWord.word);
     if (this.oskExtraRow) {
       this.oskExtraRow.classList.toggle('hidden', !needsPunctuation);
     }
@@ -643,6 +643,10 @@ class SpellingBeeApp {
     this.progressBarFill.style.width = `${pct}%`;
   }
 
+  normalizeSpelling(str) {
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+
   // --- Answer Submission & Correction ---
   checkAnswer() {
     if (!this.isAnswering || !this.currentWord) return;
@@ -662,7 +666,7 @@ class SpellingBeeApp {
     this.currentWord.timesSeen++;
     this.currentWord.lastSeen = Date.now();
 
-    if (inputVal === target) {
+    if (this.normalizeSpelling(inputVal) === this.normalizeSpelling(target)) {
       // CORRECT!
       this.handleCorrect();
     } else {
@@ -793,7 +797,7 @@ class SpellingBeeApp {
       }
 
       const verifyRetype = () => {
-        if (retypeInput.value.trim().toLowerCase() === target) {
+        if (this.normalizeSpelling(retypeInput.value) === this.normalizeSpelling(target)) {
           this.sfx.playCorrect();
           this.nextWord();
         } else {
@@ -839,8 +843,8 @@ class SpellingBeeApp {
       } else if (t === undefined) {
         // Extra letter typed by user
         result += `<span class="char-wrong">${u.toUpperCase()}</span>`;
-      } else if (u.toLowerCase() === t.toLowerCase()) {
-        // Matching character
+      } else if (this.normalizeSpelling(u) === this.normalizeSpelling(t)) {
+        // Matching character (ignoring optional accents)
         result += `<span class="char-match">${u.toUpperCase()}</span>`;
       } else {
         // Mismatched letter
