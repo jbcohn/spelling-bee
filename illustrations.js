@@ -37,23 +37,39 @@ export const WORD_EMOJI = {
   despondent: "😔", echolocation: "🦇", conflagration: "🔥", irascibility: "😡", "a cappella": "🎤", pulmonary: "🫁",
   arugula: "🥬", cerulean: "🟦", presbyterian: "⛪", undulating: "🌊", phantasmal: "👻", arachnid: "🕷️",
   porpoises: "🐬", psychological: "🧠", eureka: "💡", annelids: "🪱", "sierra leone": "🇸🇱", quiche: "🥧",
-  mysticetes: "🐋", eritrea: "🇪🇷", forsythia: "🌼"
+  mysticetes: "🐋", eritrea: "🇪🇷", forsythia: "🌼",
+
+  // Added later
+  cabin: "🛖", crunch: "🥕", peer: "👀", barge: "🚢", buttons: "🔘", granola: "🥣", ginger: "🫚", guide: "🗺️",
+  trouble: "🆘", schnauzer: "🐕", dachshund: "🐕", sharpei: "🐕", chickadee: "🐦", juniper: "🌲", kerosene: "🛢️",
+  salamanders: "🦎", newt: "🦎", lemmings: "🐭", quail: "🐦"
 };
 
 // slug -> filename inside img/words/ (filled in after images are generated)
 export const WORD_IMAGES = {
   "come": "come.jpg",
+  "crack": "crack.jpg",
+  "dangle": "dangle.jpg",
+  "dirt": "dirt.jpg",
   "distance": "distance.jpg",
+  "even": "even.jpg",
+  "feed": "feed.jpg",
+  "fine": "fine.jpg",
   "gentle": "gentle.jpg",
   "geologist": "geologist.jpg",
+  "half": "half.jpg",
   "kelp": "kelp.jpg",
   "lead": "lead.jpg",
+  "mossy": "mossy.jpg",
+  "most": "most.jpg",
   "narrow": "narrow.jpg",
   "pearls": "pearls.jpg",
   "pump": "pump.jpg",
   "result": "result.jpg",
+  "shift": "shift.jpg",
   "smoothly": "smoothly.jpg",
   "source": "source.jpg",
+  "sweater": "sweater.jpg",
   "tissues": "tissues.jpg",
   "truth": "truth.jpg"
 };
