@@ -1,4 +1,4 @@
-import { DEFAULT_WORD_LIST, GRADE_3_WORD_LIST, MIRA_VISTA_2027_LIST } from './words-data.js';
+import { DEFAULT_WORD_LIST, GRADE_3_WORD_LIST, MIRA_VISTA_B1_LIST, MIRA_VISTA_B2_LIST, MIRA_VISTA_B3_LIST } from './words-data.js';
 
 // --- Procedural Sound Effects via Web Audio API ---
 class SoundEffects {
@@ -307,8 +307,13 @@ class SpellingBeeApp {
     const builtInConfigs = [
       { id: 'default-list', name: 'Handwritten List (50 Words)', source: DEFAULT_WORD_LIST },
       { id: 'grade3-500-list', name: '3rd Grade Spelling (500 Words)', source: GRADE_3_WORD_LIST },
-      { id: 'mira-vista-2027', name: '2nd/3rd Grade Mira Vista 2027', source: MIRA_VISTA_2027_LIST }
+      { id: 'mira-vista-2027-b1', name: '2nd/3rd Grade Mira Vista 2027 - B1', source: MIRA_VISTA_B1_LIST },
+      { id: 'mira-vista-2027-b2', name: '2nd/3rd Grade Mira Vista 2027 - B2', source: MIRA_VISTA_B2_LIST },
+      { id: 'mira-vista-2027-b3', name: '2nd/3rd Grade Mira Vista 2027 - B3', source: MIRA_VISTA_B3_LIST }
     ];
+
+    // Migrate progress from the earlier combined Mira Vista list into B1/B2/B3
+    const legacyMira = this.lists.find(l => l.id === 'mira-vista-2027');
 
     if (!Array.isArray(this.lists)) {
       this.lists = [];
@@ -321,16 +326,20 @@ class SpellingBeeApp {
           id: cfg.id,
           name: cfg.name,
           isDefault: true,
-          words: cfg.source.map(item => ({
-            word: item.word.toLowerCase().trim(),
-            sentence: item.sentence || '',
-            definition: item.definition || '',
-            timesSeen: 0,
-            consecutiveCorrect: 0,
-            mistakes: 0,
-            lastSeen: 0,
-            status: 'new' // 'new' | 'learning' | 'review' | 'mastered'
-          }))
+          words: cfg.source.map(item => {
+            const w = item.word.toLowerCase().trim();
+            const old = legacyMira && legacyMira.words.find(x => x.word === w);
+            return {
+              word: w,
+              sentence: item.sentence || '',
+              definition: item.definition || '',
+              timesSeen: old ? old.timesSeen : 0,
+              consecutiveCorrect: old ? old.consecutiveCorrect : 0,
+              mistakes: old ? old.mistakes : 0,
+              lastSeen: old ? old.lastSeen : 0,
+              status: old ? old.status : 'new' // 'new' | 'learning' | 'review' | 'mastered'
+            };
+          })
         };
         this.lists.splice(Math.min(idx, this.lists.length), 0, newBuiltIn);
       } else {
@@ -344,6 +353,12 @@ class SpellingBeeApp {
         });
       }
     });
+    if (legacyMira) {
+      this.lists = this.lists.filter(l => l.id !== 'mira-vista-2027');
+      if (localStorage.getItem('spellbee_current_list_id') === 'mira-vista-2027') {
+        localStorage.setItem('spellbee_current_list_id', 'mira-vista-2027-b1');
+      }
+    }
     this.saveState();
 
     try {

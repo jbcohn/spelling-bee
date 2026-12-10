@@ -1263,3 +1263,8 @@ export const MIRA_VISTA_2027_LIST = [
   { word: "trichobothria", sentence: "Spiders detect the tiniest air currents using delicate leg trichobothria.", definition: "Elongated sensory hairs on arachnids that detect air vibrations." },
   { word: "Cappadocia", sentence: "Hot air balloons drifted over the fairy chimneys of Cappadocia.", definition: "A historic region in central Turkey famous for rock-cut caves." }
 ];
+
+// Mira Vista 2027 split by Scripps level (2 study-list pages each, increasing difficulty)
+export const MIRA_VISTA_B1_LIST = MIRA_VISTA_2027_LIST.slice(0, 150); // One Bee
+export const MIRA_VISTA_B2_LIST = MIRA_VISTA_2027_LIST.slice(150, 300); // Two Bee
+export const MIRA_VISTA_B3_LIST = MIRA_VISTA_2027_LIST.slice(300, 450); // Three Bee
