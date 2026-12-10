@@ -1571,3 +1571,42 @@ kbd {
     padding: 0.6rem 0.55rem;
   }
 }
+
+/* Word illustration (revealed when the word is spoken) */
+.word-illustration {
+  margin-top: 0.75rem;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  line-height: 1;
+  background: #f8fafc;
+  border: 2px solid #c7d2fe;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  animation: illustrationPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.word-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes illustrationPop {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+  .word-illustration {
+    margin: 0 0 0 auto;
+    width: 64px;
+    height: 64px;
+    font-size: 2.6rem;
+    border-radius: 0.8rem;
+    flex-shrink: 0;
+  }
+}

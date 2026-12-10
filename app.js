@@ -1,4 +1,5 @@
 import { DEFAULT_WORD_LIST, GRADE_3_WORD_LIST, MIRA_VISTA_B1_LIST, MIRA_VISTA_B2_LIST, MIRA_VISTA_B3_LIST } from './words-data.js';
+import { getIllustration } from './illustrations.js';
 
 // --- Procedural Sound Effects via Web Audio API ---
 class SoundEffects {
@@ -162,6 +163,7 @@ class SpeechManager {
   speakWord(word, slow = false) {
     const rate = slow ? Math.max(0.6, this.rate * 0.72) : this.rate;
     this.speak(word, { rate });
+    if (this.onWordSpoken) this.onWordSpoken(word);
   }
 
   speakSpelled(word) {
@@ -226,6 +228,7 @@ class SpellingBeeApp {
     this.completionCard = document.getElementById('completion-card');
     this.btnSpeakMain = document.getElementById('btn-speak-main');
     this.speakerStatusText = document.getElementById('speaker-status-text');
+    this.wordIllustration = document.getElementById('word-illustration');
 
     // Assist Toolbar
     this.btnSpeakAgain = document.getElementById('btn-speak-again');
@@ -401,6 +404,7 @@ class SpellingBeeApp {
 
   // --- Speech and Audio UI Setup ---
   initSpeechUI() {
+    this.speech.onWordSpoken = (spoken) => this.showIllustration(spoken);
     this.speech.onSpeakingStateChange = (speaking) => {
       if (speaking) {
         this.btnSpeakMain.classList.add('speaking');
@@ -536,6 +540,7 @@ class SpellingBeeApp {
 
     this.previousWord = this.currentWord;
     this.currentWord = next;
+    this.hideIllustration(); // revealed again when the word is read aloud
 
     // Prefetch dictionary sentence/definition in background if missing (e.g., custom lists)
     this.enrichWordMetadata(this.currentWord);
@@ -559,6 +564,32 @@ class SpellingBeeApp {
         this.speech.speakWord(this.currentWord.word);
       }, 250);
     }
+  }
+
+  // --- Word illustration (shown once the word has been read aloud) ---
+  hideIllustration() {
+    if (!this.wordIllustration) return;
+    this.wordIllustration.classList.add('hidden');
+    this.wordIllustration.innerHTML = '';
+  }
+
+  showIllustration(spokenWord) {
+    if (!this.wordIllustration || !this.currentWord) return;
+    if (spokenWord !== this.currentWord.word) return;
+    if (!this.wordIllustration.classList.contains('hidden')) return; // already showing
+    const art = getIllustration(this.currentWord.word);
+    if (!art) return;
+    this.wordIllustration.innerHTML = '';
+    if (art.type === 'img') {
+      const img = document.createElement('img');
+      img.src = art.src;
+      img.alt = '';
+      img.onerror = () => this.hideIllustration();
+      this.wordIllustration.appendChild(img);
+    } else {
+      this.wordIllustration.textContent = art.value;
+    }
+    this.wordIllustration.classList.remove('hidden');
   }
 
   renderWordMasteryDots(word) {
