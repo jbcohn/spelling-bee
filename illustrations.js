@@ -47,31 +47,44 @@ export const WORD_EMOJI = {
 
 // slug -> filename inside img/words/ (filled in after images are generated)
 export const WORD_IMAGES = {
+  "alive": "alive.jpg",
+  "carefully": "carefully.jpg",
+  "cloak": "cloak.jpg",
   "come": "come.jpg",
+  "company": "company.jpg",
   "crack": "crack.jpg",
   "dangle": "dangle.jpg",
   "dirt": "dirt.jpg",
   "distance": "distance.jpg",
+  "entire": "entire.jpg",
   "even": "even.jpg",
   "feed": "feed.jpg",
   "fine": "fine.jpg",
   "gentle": "gentle.jpg",
   "geologist": "geologist.jpg",
   "half": "half.jpg",
+  "humble": "humble.jpg",
+  "indoors": "indoors.jpg",
   "kelp": "kelp.jpg",
   "lead": "lead.jpg",
+  "medium": "medium.jpg",
   "mossy": "mossy.jpg",
   "most": "most.jpg",
   "narrow": "narrow.jpg",
   "pearls": "pearls.jpg",
   "pump": "pump.jpg",
   "result": "result.jpg",
+  "return": "return.jpg",
+  "shadows": "shadows.jpg",
   "shift": "shift.jpg",
   "smoothly": "smoothly.jpg",
   "source": "source.jpg",
+  "stout": "stout.jpg",
   "sweater": "sweater.jpg",
+  "swift": "swift.jpg",
   "tissues": "tissues.jpg",
-  "truth": "truth.jpg"
+  "truth": "truth.jpg",
+  "whistle": "whistle.jpg"
 };
 
 export function wordSlug(word) {
